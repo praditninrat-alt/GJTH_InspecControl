@@ -306,41 +306,45 @@ namespace GJTH_ISPC
                     int sInspecType = InspecType == "" ? 0 : Convert.ToInt32(InspecType);
 
                     //---Keep Data from AXDB
+                    if (!string.IsNullOrEmpty(MemoID))
+                    {
+                        strsql = "insert into [AX-EXT].dbo.ISPC_ItemInspect (PO,ItemID,ItemName,MemoID,QTYRecv,QTYGood,QTYScrap,GoodButOverPOQty,NotInspecQty,YellowQty,TooLightQty,CrackQty,BadCutQty,TooBigQty,TooSmallQty,Zoning,Clearity,Other,MissingQty,OverQty,ReturnQty,Remark,Reason,PurchLineNo,ShelfNo,CreateDate,InspecType,Createby,SupplierCode,IsActive )values(";
+                        strsql += "'" + PO + "',";
+                        strsql += "'" + ItemID + "',";
+                        strsql += "'" + ItemName + "',";
+                        strsql += "'" + MemoID + "',";
+                        strsql += "'" + dQTYRecv + "',";
+                        strsql += "'" + dQTYGood + "',";
+                        strsql += "'" + dQTYScrap + "',";
+                        strsql += "'" + dGoodButOverPOQty + "',";
+                        strsql += "'" + dNotInspecQty + "',";
+                        strsql += "'" + dYellowQty + "',";
+                        strsql += "'" + dTooLightQty + "',";
+                        strsql += "'" + dCrackQty + "',";
+                        strsql += "'" + dBadCutQty + "',";
+                        strsql += "'" + dTooBigQty + "',";
+                        strsql += "'" + dTooSmallQty + "',";
+                        strsql += "'" + dZoning + "',";
+                        strsql += "'" + dClearity + "',";
+                        strsql += "'" + dOther + "',";
+                        strsql += "'" + dMissingQty + "',";
+                        strsql += "'" + dOverQty + "',";
+                        strsql += "'" + dReturnQty + "',";
+                        strsql += "'" + Remark + "',";
+                        strsql += "'" + Reason + "',";
+                        strsql += "'" + PurchLineNo + "',";
+                        strsql += "'" + dShelfNo + "',";
+                        strsql += "'" + CreateDate + "',";
+                        strsql += "'" + sInspecType + "',";
+                        strsql += "'" + strUserId + "',";
+                        strsql += "'" + Supplier + "',";
+                        strsql += "'1'";
+                        strsql += ")";
 
-                    strsql = "insert into [AX-EXT].dbo.ISPC_ItemInspect (PO,ItemID,ItemName,MemoID,QTYRecv,QTYGood,QTYScrap,GoodButOverPOQty,NotInspecQty,YellowQty,TooLightQty,CrackQty,BadCutQty,TooBigQty,TooSmallQty,Zoning,Clearity,Other,MissingQty,OverQty,ReturnQty,Remark,Reason,PurchLineNo,ShelfNo,CreateDate,InspecType,Createby,SupplierCode,IsActive )values(";
-                    strsql += "'" + PO + "',";
-                    strsql += "'" + ItemID + "',";
-                    strsql += "'" + ItemName + "',";
-                    strsql += "'" + MemoID + "',";
-                    strsql += "'" + dQTYRecv + "',";
-                    strsql += "'" + dQTYGood + "',";
-                    strsql += "'" + dQTYScrap + "',";
-                    strsql += "'" + dGoodButOverPOQty + "',";
-                    strsql += "'" + dNotInspecQty + "',";
-                    strsql += "'" + dYellowQty + "',";
-                    strsql += "'" + dTooLightQty + "',";
-                    strsql += "'" + dCrackQty + "',";
-                    strsql += "'" + dBadCutQty + "',";
-                    strsql += "'" + dTooBigQty + "',";
-                    strsql += "'" + dTooSmallQty + "',";
-                    strsql += "'" + dZoning + "',";
-                    strsql += "'" + dClearity + "',";
-                    strsql += "'" + dOther + "',";
-                    strsql += "'" + dMissingQty + "',";
-                    strsql += "'" + dOverQty + "',";
-                    strsql += "'" + dReturnQty + "',";
-                    strsql += "'" + Remark + "',";
-                    strsql += "'" + Reason + "',";
-                    strsql += "'" + PurchLineNo + "',";
-                    strsql += "'" + dShelfNo + "',";
-                    strsql += "'" + CreateDate + "',";
-                    strsql += "'" + sInspecType + "',";
-                    strsql += "'" + strUserId + "',";
-                    strsql += "'" + Supplier + "',";
-                    strsql += "'1'";
-                    strsql += ")";
+                        db.ExecuteDBExt(strsql);
 
-                    db.ExecuteDBExt(strsql);
+                    }
+                   
 
                 }
 
@@ -516,38 +520,43 @@ namespace GJTH_ISPC
 
                     }
 
-                    string strsql = @"
-                    INSERT INTO [AX-EXT].dbo.ISPC_ItemInspect
-                    (
-                        PO, ItemID,ItemName,MemoID,SupplierCode,QTYRecv,QTYGood,QTYScrap, GoodButOverPOQty,
-                        NotInspecQty,MissingQty,OverQty,ReturnQty,Reason,PurchLineNo,
-                        ShelfNo,CreateDate,InspecType,Createby,IsActive
-                    )
-                    VALUES
-                    (
-                        '" + PO + @"',
-                        '" + ItemID + @"',
-                        '" + ItemName + @"',
-                        '" + Memo + @"',
-                        '" + SupplierCode + @"',
-                        '" + QTYRecv + @"',
-                        '" + QTYGood + @"',
-                        '" + QTYScrap + @"',
-                        '" + GoodButOverPOQty + @"',
-                        '" + NotInspecQty + @"',
-                        '" + MissingQty + @"',
-                        '" + OverQty + @"',
-                        '" + ReturnQty + @"',
-                        '" + Reason + @"',
-                        '" + PurchLineNo + @"',
-                        '0',
-                        GETDATE(),
-                        '1',
-                        '" + strUserId + @"',
-                        '1'
-                    )";
+                    if (!string.IsNullOrEmpty(Memo))
+                    {
+                        string strsql = @"
+                        INSERT INTO [AX-EXT].dbo.ISPC_ItemInspect
+                        (
+                            PO, ItemID,ItemName,MemoID,SupplierCode,QTYRecv,QTYGood,QTYScrap, GoodButOverPOQty,
+                            NotInspecQty,MissingQty,OverQty,ReturnQty,Reason,PurchLineNo,
+                            ShelfNo,CreateDate,InspecType,Createby,IsActive
+                        )
+                        VALUES
+                        (
+                            '" + PO + @"',
+                            '" + ItemID + @"',
+                            '" + ItemName + @"',
+                            '" + Memo + @"',
+                            '" + SupplierCode + @"',
+                            '" + QTYRecv + @"',
+                            '" + QTYGood + @"',
+                            '" + QTYScrap + @"',
+                            '" + GoodButOverPOQty + @"',
+                            '" + NotInspecQty + @"',
+                            '" + MissingQty + @"',
+                            '" + OverQty + @"',
+                            '" + ReturnQty + @"',
+                            '" + Reason + @"',
+                            '" + PurchLineNo + @"',
+                            '0',
+                            GETDATE(),
+                            '1',
+                            '" + strUserId + @"',
+                            '1'
+                        )";
 
-                    db.ExecuteDBExt(strsql);
+                        db.ExecuteDBExt(strsql);
+                    }
+
+                   
                 }
 
                 ShowModalDialog(
