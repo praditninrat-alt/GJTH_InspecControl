@@ -73,92 +73,87 @@
         .StickyHeader th {
             position: sticky;
             top: 0;
+            z-index: 2;
             background-color: #d5defe;
+            white-space: nowrap;
+        }
+
+        .inspec-table-scroll {
+            max-height: 68vh;
+            overflow: auto;
+            border: 1px solid #ddd;
+        }
+
+        .inspec-grid {
+            margin-bottom: 0;
+        }
+
+        .inspec-grid input[type="text"] {
+            min-width: 65px;
+        }
+
+        .inspec-grid textarea {
+            min-width: 140px;
+        }
+
+        .inspec-radio-bar {
+            padding-top: 7px;
+            margin-bottom: 10px;
         }
     </style>
 
 
-    <div class="row" style="margin-top: 0px; margin-left: 0px;">
-
-
-        <div class="col-lg-4 col-md-4  col-sm-4 text-left">
-            <div class="row" style="margin-top: 15px; margin-left: 0px; text-align: left;">
-                <div class="col-lg-12 col-md-12  col-sm-12 text-left">
-                    <asp:RadioButton ID="rdoDiamond" runat="server" Text="Diamond" TextAlign="Right" GroupName="rdochk" Checked="true" OnCheckedChanged="rdoChange" AutoPostBack="true" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            <asp:RadioButton ID="rdoStone" runat="server" Text="Stone" TextAlign="Right" GroupName="rdochk" OnCheckedChanged="rdoChange" AutoPostBack="true" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                       <%-- <asp:RadioButton ID="rdoSheetTube" runat="server" Text="Sheet/Tube" TextAlign="Right"  GroupName="rdochk"  OnCheckedChanged="rdoChange" AutoPostBack="true"/>--%>
-                </div>
-
-
-
-            </div>
+    <div class="row" style="margin-top: 5px;">
+        <div class="col-lg-3 col-md-12 col-sm-12 col-xs-12 text-left inspec-radio-bar radio-group-inline">
+            <asp:RadioButton ID="rdoDiamond" runat="server" Text="Diamond" TextAlign="Right" GroupName="rdochk" Checked="true" OnCheckedChanged="rdoChange" AutoPostBack="true" />
+            <asp:RadioButton ID="rdoStone" runat="server" Text="Stone" TextAlign="Right" GroupName="rdochk" OnCheckedChanged="rdoChange" AutoPostBack="true" />
+            <%-- <asp:RadioButton ID="rdoSheetTube" runat="server" Text="Sheet/Tube" TextAlign="Right"  GroupName="rdochk"  OnCheckedChanged="rdoChange" AutoPostBack="true"/>--%>
         </div>
 
-        <div class="col-lg-8 col-md-8  col-sm-8 text-center">
-            <div class="row" style="margin-top: 10px; margin-left: 5px;">
-
-
-                <div class="col-lg-2 col-md-2  col-sm-2 text-right">
+        <div class="col-lg-9 col-md-12 col-sm-12 col-xs-12">
+            <div class="row">
+                <div class="col-lg-1 col-md-1 col-sm-2 col-xs-12 form-label-responsive">
                     <asp:Label ID="Label5" runat="server" Text="PO :"></asp:Label>
                 </div>
-
-                <div class="col-lg-2 text-left">
+                <div class="col-lg-2 col-md-2 col-sm-4 col-xs-12 form-group-row">
                     <asp:TextBox ID="txtPO" CssClass="form-control" runat="server" autocomplete="off" required="required"></asp:TextBox>
                 </div>
-                <div class="col-lg-2 col-md-2  col-sm-2 text-right">
+                <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12 form-label-responsive">
                     <asp:Label ID="lblInvSearch" runat="server" Text="Invoice/Memo :"></asp:Label>
                 </div>
-
-                <div class="col-lg-2 text-left">
+                <div class="col-lg-3 col-md-3 col-sm-4 col-xs-12 form-group-row">
                     <asp:TextBox ID="txtInvSearch" CssClass="form-control" runat="server" autocomplete="off"></asp:TextBox>
-
                 </div>
-                <div class="col-lg-2 text-right">
-                    <asp:Button ID="btnSearch" runat="server" Text="🔍 Search" CssClass="btn btn-info" Width="100%" OnClick="btnSearch_Click" />
+                <div class="col-lg-2 col-md-2 col-sm-3 col-sm-offset-6 col-md-offset-0 col-xs-6 form-group-row">
+                    <asp:Button ID="btnSearch" runat="server" Text="🔍 Search" CssClass="btn btn-info btn-block" OnClick="btnSearch_Click" />
                 </div>
-                <div class="col-lg-2 col-md-2  col-sm-2 text-left">
-                    <asp:Button ID="btnClear" runat="server" Text="🧹 Clear" CssClass="btn btn-warning" Width="100%" OnClick="btnClear_Click" CausesValidation="False" UseSubmitBehavior="False" />
+                <div class="col-lg-2 col-md-2 col-sm-3 col-xs-6 form-group-row">
+                    <asp:Button ID="btnClear" runat="server" Text="🧹 Clear" CssClass="btn btn-warning btn-block" OnClick="btnClear_Click" CausesValidation="False" UseSubmitBehavior="False" />
                 </div>
-
             </div>
         </div>
-
-
     </div>
 
 
     <hr style="border: 0px; border-bottom: 1px solid #000;" />
-    <div>
-        <div style="text-align: center; margin-top: 20px;">
-            <asp:Label ID="lblMessage" runat="server" ForeColor="#dc3545" Font-Bold="true" Font-Size="Large"> </asp:Label>
-        </div>
+    <div style="text-align: center; margin-top: 15px;">
+        <asp:Label ID="lblMessage" runat="server" ForeColor="#dc3545" Font-Bold="true" Font-Size="Large"> </asp:Label>
     </div>
 
-    <div class="row" style="margin-top: 10px; margin-left: 5px;">
-
-
-        <div class="col-lg-2 col-md-2  col-sm-2 text-right">
+    <div class="row" style="margin-top: 10px;">
+        <div class="col-lg-2 col-md-2 col-sm-3 col-xs-12 form-label-responsive">
             <asp:Label ID="lblInvData" runat="server" Text="Invoice/Memo :"></asp:Label>
         </div>
-
-        <div class="col-lg-2 text-left">
+        <div class="col-lg-3 col-md-4 col-sm-5 col-xs-12 form-group-row">
             <asp:TextBox ID="txtInvData" CssClass="form-control" runat="server" autocomplete="off" required="required"></asp:TextBox>
         </div>
-        <div class="col-lg-2 col-md-2  col-sm-2 text-right">
-        </div>
-
-        <div class="col-lg-2 text-left">
-        </div>
-        <div class="col-lg-2 text-right">
-        </div>
-        <div class="col-lg-2 col-md-2  col-sm-2 text-left">
-        </div>
-
     </div>
 
-    <div class="row" style="margin-top: 10px; margin-left: 5px; padding: 0px 0px 0px 0px;">
+    <div class="row" style="margin-top: 10px;">
+        <div class="col-xs-12">
+            <div class="table-responsive-wrapper inspec-table-scroll">
 
-        <asp:GridView CssClass="table  table-hover table-bordered "
+        <asp:GridView CssClass="table table-hover table-bordered inspec-grid"
             ID="GridView1"
             runat="server"
             AutoGenerateColumns="False"
@@ -358,28 +353,15 @@
 
         </asp:GridView>
 
+            </div>
+        </div>
     </div>
 
 
-    <div class="row" style="margin-top: 10px; margin-left: 5px;">
-
-
-        <div class="col-lg-2 col-md-2  col-sm-2 text-right">
+    <div class="row" style="margin-top: 12px;">
+        <div class="col-lg-3 col-lg-offset-9 col-md-4 col-md-offset-8 col-sm-5 col-sm-offset-7 col-xs-12">
+            <asp:Button ID="btnSave" runat="server" Text="💾 Save New Memo/Invoice" CssClass="btn btn-success btn-block" OnClick="btnSave_Click" />
         </div>
-
-        <div class="col-lg-2 text-left">
-        </div>
-        <div class="col-lg-2 col-md-2  col-sm-2 text-right">
-        </div>
-
-        <div class="col-lg-2 text-left">
-        </div>
-        <div class="col-lg-2 text-right">
-        </div>
-        <div class="col-lg-2 col-md-2  col-sm-2 text-left">
-            <asp:Button ID="btnSave" runat="server" Text="💾 Save New Memo/Invoice" CssClass="btn btn-success" Width="100%" OnClick="btnSave_Click" />
-        </div>
-
     </div>
 
 
@@ -438,7 +420,7 @@
                         &times;</button>
                     <h4 class="modal-title">Drescription</h4>
                 </div>
-                <div class="text-center">
+                <div class="modal-body text-center">
                     <span id="mdResDetail"></span>
                 </div>
                 <div class="modal-footer">
@@ -446,9 +428,6 @@
             </div>
         </div>
     </div>
-
-
-    </span>
 
 
 </asp:Content>

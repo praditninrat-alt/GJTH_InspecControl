@@ -1,62 +1,166 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="PageMaster.Master.cs" Inherits="GJTH_ISPC.PageMaster" %>
-
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta charset="utf-8">
-
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head id="Head1" runat="server">
-    
-    <link rel="stylesheet" type="text/css" href="~/Styles/ResetCSS.css">
-    <link rel="stylesheet" type="text/css" href="~/Content/bootstrap.css">
-    <link rel="stylesheet" type="text/css" href="~/Content/bootstrap.min.css">        
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <script src= "Scripts/jquery-3.4.1.min.js"></script>        
-   <%-- <script type="text/javascript" src="~/bootstrap/js/bootstrap-filestyle.min.js"> </script>--%>
-    <script src= "Scripts/bootstrap.min.js" ></script>
+    <link rel="stylesheet" type="text/css" href="~/Styles/ResetCSS.css" />
+    <link rel="stylesheet" type="text/css" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/Content/bootstrap-theme.css" />
 
-    <link href="~/Content/bootstrap-theme.css" rel="stylesheet">
-    
-    <style>
-        .loginDisplay
-        {
-        font-size: 1.1em;
-        font-family:Calibri;
-        display: block;
-        text-align: right;
-        /*padding: 10px;*/
-        color: White;
-        }    
-        
-        div.row ul li a
-        {
-          background-color:cornflowerblue ;
-          /*color:#001360;*/
-          color:#CCFFFF;
-          display:block;            
+    <script src="Scripts/jquery-3.4.1.min.js"></script>
+    <script src="Scripts/bootstrap.min.js"></script>
+
+    <style type="text/css">
+        body {
+            font-family: Calibri, "Segoe UI", Arial, sans-serif;
+            overflow-x: hidden;
         }
-        
-        div.row ul li a:hover
-        {   
-            background-color:#347AB6;
+
+        .loginDisplay {
+            font-size: 1.1em;
+            font-family: Calibri, "Segoe UI", Arial, sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            color: White;
+        }
+
+        .site-header {
+            background-color: saddlebrown;
+            min-height: 75px;
+            padding: 8px 15px;
+        }
+
+        .site-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .header-brand img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .header-user {
+            color: #ffffff;
+            font-size: 14pt;
+            margin-left: 5px;
+            word-break: break-word;
+        }
+
+        .header-title {
+            color: #ffffff;
+            font-size: 18pt;
+            line-height: 1.25;
+        }
+
+        .header-home-img {
+            width: 46px;
+            height: 46px;
+            max-width: 100%;
+        }
+
+        .main-content-container {
+            font-family: Calibri, "Segoe UI", Arial, sans-serif;
+            padding: 12px 15px 24px 15px;
+        }
+
+        .form-label-responsive {
+            text-align: right;
+            padding-top: 7px;
+            font-weight: 600;
+        }
+
+        .form-group-row {
+            margin-bottom: 10px;
+        }
+
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 10px;
+        }
+
+        .table-responsive-wrapper > table {
+            margin-bottom: 0;
+        }
+
+        .radio-group-inline label {
+            margin-left: 4px;
+            margin-right: 14px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        @media (max-width: 767px) {
+            .site-header {
+                padding: 8px 10px;
+            }
+
+            .header-brand {
+                order: 1;
+            }
+
+            .header-actions {
+                order: 2;
+            }
+
+            .header-title {
+                order: 3;
+                font-size: 14pt;
+                margin-top: 6px;
+                padding-top: 6px;
+                border-top: 1px solid rgba(255, 255, 255, 0.25);
+            }
+
+            .header-user {
+                font-size: 11pt;
+            }
+
+            .header-home-img {
+                width: 36px;
+                height: 36px;
+            }
+
+            .form-label-responsive {
+                text-align: left;
+                padding-top: 0;
+                margin-bottom: 4px;
+            }
+
+            .btn-xs-block {
+                width: 100% !important;
+                margin-bottom: 6px;
+            }
+
+            .modal-dialog {
+                max-width: calc(100% - 20px);
+                margin: 15px auto;
+            }
+        }
+
+        div.row ul li a {
+            background-color: cornflowerblue;
+            color: #CCFFFF;
+            display: block;
+        }
+
+        div.row ul li a:hover {
+            background-color: #347AB6;
             color: #FFF;
-            text-decoration: none;            
+            text-decoration: none;
         }
 
-        div.row ul li a:active
-        {            
-            background-color:#F0F0F0;
-            /*background-color:#7bb780;   */               
-            /*#465c71;*/
-            /*color: #FFF;*/
-            /*color: #cfdbe6;*/
-            text-decoration: none;   
-                
-        } 
-                         
-                                      
+        div.row ul li a:active {
+            background-color: #F0F0F0;
+            text-decoration: none;
+        }
     </style>
 
     <script type="text/javascript" >
@@ -103,42 +207,31 @@
 <body>
        <!-- Hader 5E0000  993300  692300 -->        
 
-    <div id="divHeader" runat="server" class="container-fluid" style=" background-color:saddlebrown; height: 75px; "  >
+    <div id="divHeader" runat="server" class="container-fluid site-header">
 
-        <div class="row">
-            <div class="col-lg-3 col-md-3 col-sm-3 text-left " style="margin-top:15px;"> 
-                 <asp:Image ID="Image1"  runat="server" ImageUrl="~/imgs/GJ_Text_M_White.png" /> 
-                 <div class="text-left" style="color:white;font-size:14pt;margin-left:5px" >  
-                 <asp:Label ID="lblUser" runat="server"></asp:Label>
-                     </div>
-            </div> 
-             <div class="col-lg-6 col-md-6 col-sm-6 text-center " style="margin-top:7px;color: #FFFFFF; font-size: 18pt;">
-                <asp:Label ID="lblHType" runat="server" Text="Inspect Control System" ></asp:Label>     
-                  <br />
-                 <div style="margin-top:5px;">
-                 <asp:Label ID="lblModule" runat="server" Text="" Font-Size="14" ></asp:Label>     
-                     </div>
+        <div class="row site-header-row">
+            <div class="col-lg-3 col-md-3 col-sm-4 col-xs-8 text-left header-brand">
+                <asp:Image ID="Image1" runat="server" ImageUrl="~/imgs/GJ_Text_M_White.png" />
+                <div class="text-left header-user">
+                    <asp:Label ID="lblUser" runat="server"></asp:Label>
+                </div>
             </div>
-             <div class="col-lg-2 col-md-2 col-sm-2" >
-                 <div class="loginDisplay" style="margin-top:30px;margin-left:-10px;  margin-right:10px">                    
-                        
-                       
-                        <%--<asp:Image id="imgH" runat="server"  src="imgs/h1.png" Width="20" Height="20" > </asp:image>--%>
-                        <asp:Label ID="lblIsRepair" runat="server" Visible="false"></asp:Label>
-                    </div>
+            <div class="col-lg-6 col-md-6 col-sm-5 col-xs-12 text-center header-title">
+                <asp:Label ID="lblHType" runat="server" Text="Inspect Control System"></asp:Label>
+                <div>
+                    <asp:Label ID="lblModule" runat="server" Text="" Font-Size="14"></asp:Label>
+                </div>
             </div>
-            <div class="col-lg-1 col-md-1 col-sm-1" >
-                <div class="loginDisplay" style="margin-top:10px;margin-left:-10px;  margin-right:15px">  
-                    
-                    <a id="lkHome" runat="server" href="InspecList.aspx"><asp:Image id="imgH" runat="server"  src="imgs/home2.png" Width="50" Height="50" > </asp:image>-</asp:Label></a>
-
-                    </div>
-                
+            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-4 text-right header-actions">
+                <div class="loginDisplay">
+                    <asp:Label ID="lblIsRepair" runat="server" Visible="false"></asp:Label>
+                    <a id="lkHome" runat="server" href="InspecList.aspx" title="Home">
+                        <asp:Image ID="imgH" runat="server" src="imgs/home2.png" CssClass="header-home-img" />
+                    </a>
+                </div>
             </div>
         </div>
 
-    
-                 
     </div>  
     <!-- End Hader  --> 
 
@@ -162,7 +255,7 @@
 
     </asp:ContentPlaceHolder>
 
-    <div class="col-lg-12 col-md-12 col-sm-12" style="font-family:Calibri;padding-right:3em;" >
+    <div class="container-fluid main-content-container">
         <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
         
         </asp:ContentPlaceHolder>

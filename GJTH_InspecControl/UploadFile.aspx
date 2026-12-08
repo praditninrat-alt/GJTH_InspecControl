@@ -30,13 +30,21 @@
     </script>
     <style>
         .upload-box {
-            width: 500px;
+            width: 100%;
+            max-width: 500px;
             margin: 0 auto;
-            padding: 30px;
+            padding: 28px 22px;
             border: 2px dashed #0d6efd;
             border-radius: 12px;
             background-color: #f8f9fa;
             text-align: center;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 576px) {
+            .upload-box {
+                padding: 18px 14px;
+            }
         }
 
         .custom-file-upload {
@@ -97,7 +105,7 @@
     </style>
 
     <div class="row" style="margin-top: 20px;">
-        <div class="col-lg-12 text-center">
+        <div class="col-xs-12 text-center">
 
             <div class="upload-box">
 
@@ -115,10 +123,10 @@
                         ValidationExpression="([a-zA-Z0-9()'\s_\\.\-:])+(.xls|.xlsx)$"
                         CssClass="text-danger">
                     </asp:RegularExpressionValidator>
-                    <div>
+                    <div class="radio-group-inline" style="margin-top: 8px;">
+                        <asp:RadioButton ID="rdoDiamond" runat="server" Text="Diamond" TextAlign="Right" GroupName="rdochk" Checked="true" OnCheckedChanged="rdoChange" AutoPostBack="true" />
+                        <asp:RadioButton ID="rdoStone" runat="server" Text="Stone" TextAlign="Right" GroupName="rdochk" OnCheckedChanged="rdoChange" AutoPostBack="true" />
                     </div>
-                    <asp:RadioButton ID="rdoDiamond" runat="server" Text="Diamond" TextAlign="Right" GroupName="rdochk" Checked="true" OnCheckedChanged="rdoChange" AutoPostBack="true" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                    <asp:RadioButton ID="rdoStone" runat="server" Text="Stone" TextAlign="Right" GroupName="rdochk" OnCheckedChanged="rdoChange" AutoPostBack="true" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 </div>
             </div>
 

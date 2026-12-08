@@ -105,27 +105,39 @@
             color: red;
             font-weight: bold;
         }
+
+        .upload-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .upload-toolbar .action-btn {
+            min-width: 180px;
+        }
+
+        .preview-table-scroll {
+            max-height: 72vh;
+            overflow: auto;
+            border: 1px solid #ddd;
+        }
+
+        .preview-table-scroll th {
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            background-color: #f5f5f5;
+            z-index: 2;
+        }
     </style>
 
 
-    <div id="table-fixed" class="container-fluid" style="height: 70px;">
-        <div class="row" style="margin-top: 12px; margin-left: 5px;">
-
-            <div class="col-lg-2 text-right">
-                <asp:Button ID="btnUpload" Text="📊 Import Excel" CssClass="btn btn-danger" runat="server" Width="80%" />
-            </div>
-            <div class="col-lg-2 text-left">
-                <asp:Button ID="btnUp" runat="server" Text="📤 Upload Excel File" CssClass="btn btn-primary" OnClick="btnUp_Click" Width="200px" Height="33px" />
-            </div>
-            <div class="col-lg-2 text-right">
-            </div>
-            <div class="col-lg-2 text-left">
-            </div>
-            <div class="col-lg-2 text-right">
-            </div>
-            <div class="col-lg-2 text-right">
-            </div>
-
+    <div id="table-fixed" class="row" style="margin-top: 10px;">
+        <div class="col-xs-12 upload-toolbar">
+            <asp:Button ID="btnUpload" Text="📊 Import Excel" CssClass="btn btn-danger action-btn btn-xs-block" runat="server" />
+            <asp:Button ID="btnUp" runat="server" Text="📤 Upload Excel File" CssClass="btn btn-primary action-btn btn-xs-block" OnClick="btnUp_Click" />
         </div>
     </div>
 
@@ -139,7 +151,9 @@
     <%--<div id="GHead" class="table table-striped" >  </div>--%>
 
     <%--  <div id="Gdetail" style="height:100px; overflow:auto;" >--%>
-    <div class="row" style="margin-top: 2px; margin-left: 5px;">
+    <div class="row" style="margin-top: 4px;">
+        <div class="col-xs-12">
+            <div class="table-responsive-wrapper preview-table-scroll">
 
         <%--   <asp:GridView ID="grvData" runat="server" AutoGenerateColumns ="False" 
                 HeaderStyle-BackColor="#99CCFF" 
@@ -187,6 +201,8 @@
             </Columns>--%>
         </asp:GridView>
 
+            </div>
+        </div>
     </div>
 
 
