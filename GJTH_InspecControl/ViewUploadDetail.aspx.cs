@@ -63,9 +63,9 @@ namespace GJTH_ISPC
                 string MemoID = "";
                 if (grvData.Rows.Count > 0)
                 {
-                     MemoID = Server.HtmlDecode(grvData.Rows[0].Cells[4].Text)
-                   .Replace("\u00A0", "")
-                   .Trim();
+                    MemoID = Server.HtmlDecode(grvData.Rows[0].Cells[4].Text)
+                  .Replace("\u00A0", "")
+                  .Trim();
 
                     Supplier = Server.HtmlDecode(grvData.Rows[0].Cells[5].Text)
                                        .Replace("\u00A0", "")
@@ -86,7 +86,7 @@ namespace GJTH_ISPC
 
                     return;
                 }
-                if (string.IsNullOrWhiteSpace(PO) && string.IsNullOrWhiteSpace(Supplier) )
+                if (string.IsNullOrWhiteSpace(PO) && string.IsNullOrWhiteSpace(Supplier))
                 {
                     ShowModalDialog(
                         "Warning",
@@ -130,10 +130,10 @@ namespace GJTH_ISPC
                     PO = Server.HtmlDecode(gr.Cells[1].Text).Replace("\u00A0", "").Trim();
 
                     ItemID = Server.HtmlDecode(gr.Cells[2].Text).Replace("\u00A0", "").Trim();
-                    
+
                     string PurchLineNo = "";
                     string ItemName = "";
-                    
+
 
                     PO = "";
                     ItemID = "";
@@ -344,7 +344,7 @@ namespace GJTH_ISPC
                         db.ExecuteDBExt(strsql);
 
                     }
-                   
+
 
                 }
 
@@ -382,7 +382,7 @@ namespace GJTH_ISPC
                     Supplier = Server.HtmlDecode(grvData.Rows[0].Cells[5].Text)
                                     .Replace("\u00A0", "")
                                     .Trim();
-                    
+
                 }
                 if (string.IsNullOrWhiteSpace(MemoID))
                 {
@@ -432,10 +432,10 @@ namespace GJTH_ISPC
                     if (itemId == "Qty.To Receive")
                         continue;
 
-                     PO =
-                        Server.HtmlDecode(gr.Cells[1].Text)
-                        .Replace("\u00A0", "")
-                        .Trim();
+                    PO =
+                       Server.HtmlDecode(gr.Cells[1].Text)
+                       .Replace("\u00A0", "")
+                       .Trim();
 
 
                     string ItemID =
@@ -482,7 +482,7 @@ namespace GJTH_ISPC
 
                     decimal ReturnQty = 0;
                     decimal.TryParse(gr.Cells[14].Text.Replace("&nbsp;", "").Trim(), out ReturnQty);
-                   
+
                     string PurchLineNo = "";
                     string ItemName = "";
                     if (PO != "")
@@ -527,7 +527,7 @@ namespace GJTH_ISPC
                         (
                             PO, ItemID,ItemName,MemoID,SupplierCode,QTYRecv,QTYGood,QTYScrap, GoodButOverPOQty,
                             NotInspecQty,MissingQty,OverQty,ReturnQty,Reason,PurchLineNo,
-                            ShelfNo,CreateDate,InspecType,Createby,IsActive
+                            ShelfNo,CreateDate,InspecType,Createby,IsActive,YellowQty,TooLightQty,CrackQty,BadCutQty,TooBigQty,TooSmallQty,Zoning,Clearity,Other
                         )
                         VALUES
                         (
@@ -550,13 +550,22 @@ namespace GJTH_ISPC
                             GETDATE(),
                             '1',
                             '" + strUserId + @"',
-                            '1'
+                            '1',
+                            '0.00',
+                            '0.00',
+                            '0.00',
+                            '0.00',
+                            '0.00',
+                            '0.00',
+                            '0',
+                            '0',
+                            '0'
                         )";
 
                         db.ExecuteDBExt(strsql);
                     }
 
-                   
+
                 }
 
                 ShowModalDialog(
@@ -585,7 +594,7 @@ namespace GJTH_ISPC
             sb.Append("<script type='text/javascript'>");
 
             sb.Append("$('#textHeader').text('" + strHeader + "');");
-            
+
             if (strHeader == "Warning")
             {
                 sb.Append("$('#textHeader').css({'color':'#ff8c00','font-weight':'bold'});");
